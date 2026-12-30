@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Executable Analysis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dna.css">
+  <link rel="stylesheet" href="css/triage.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="analyze"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Windows Executable Analysis</h2>
+      <p class="muted">Full static analysis of a Windows executable (.exe, .dll, .sys, .scr, .bin). To analyze any other kind of file, or to let MALVISTA decide automatically, use <a class="inline-link" href="triage.html">Analyze File</a>. The file is inspected as data and never executed.</p>
+    </header>
+
+    <section class="panel">
+      <div id="dropZone" class="drop-zone">
+        <p class="drop-title">Drag a Windows executable here, or click to choose one</p>
+        <p id="fileLabel" class="muted">No file selected</p>
+        <input id="fileInput" type="file" hidden>
+      </div>
+      <button id="analyzeBtn" class="btn" disabled>Analyze</button>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="result" class="panel" hidden>
+      <h3>File overview</h3>
+      <dl id="resultList" class="result-list"></dl>
+    </section>
+
+    <section id="riskPanel" class="panel" hidden>
+      <h3>Risk assessment</h3>
+      <div class="risk-head">
+        <div class="risk-score"><span id="riskScore">0</span><span class="risk-of"> / 100</span></div>
+        <span id="riskCategory" class="badge b-low"></span>
+      </div>
+      <div class="meter"><div id="riskMeterFill" class="meter-fill"></div></div>
+      <p id="riskSummary" class="muted"></p>
+
+      <h4 class="sub-h">How the score was built</h4>
+      <table class="table">
+        <thead>
+          <tr><th>Indicator group</th><th>Points</th><th>Max</th><th>Evidence</th></tr>
+        </thead>
+        <tbody id="riskBody"></tbody>
+      </table>
+      <p id="riskDisclaimer" class="muted"></p>
+    </section>
+
+    <section id="intentPanel" class="panel" hidden>
+      <h3>Malware intent mapping</h3>
+      <p id="intentSummary" class="muted"></p>
+      <p class="muted">These are capabilities inferred from static evidence, not observed behavior. Confidence reflects how much independent evidence was found. Click a category to open or close it.</p>
+      <div id="intentList"></div>
+    </section>
+
+    <section id="timelinePanel" class="panel" hidden>
+      <h3>Suspicion timeline</h3>
+      <div class="timeline-banner">STATIC HYPOTHESIS: this is an inferred capability sequence, not an execution trace. The file was never run.</div>
+      <p id="timelineSummary" class="muted"></p>
+      <p id="timelineNote" class="muted"></p>
+      <ol id="timelineList" class="timeline"></ol>
+    </section>
+
+    <section id="dnaPanel" class="panel" hidden>
+      <h3>Digital DNA</h3>
+      <p class="muted">A reproducible fingerprint built from imported APIs, DLL dependencies, section characteristics, entropy distribution, flagged strings, metadata and PE structure.</p>
+      <div id="dnaId" class="dna-id"></div>
+      <div id="dnaHash" class="dna-hash"></div>
+      <div id="dnaGrid"></div>
+      <div class="dna-legend">
+        <span>Fewer features</span>
+        <span class="dna-cell" data-level="0"></span>
+        <span class="dna-cell" data-level="1"></span>
+        <span class="dna-cell" data-level="2"></span>
+        <span class="dna-cell" data-level="3"></span>
+        <span class="dna-cell" data-level="4"></span>
+        <span>More features</span>
+      </div>
+      <p id="dnaNote" class="muted"></p>
+    </section>
+
+    <section id="sectionsPanel" class="panel" hidden>
+      <h3>Section analysis</h3>
+      <p class="muted">Sections are the building blocks of a PE file. Hover over a flag to read what it means. Flags are leads to investigate, not verdicts.</p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Virtual size</th>
+            <th>Raw size</th>
+            <th>Entropy</th>
+            <th>Perms</th>
+            <th>Flags</th>
+          </tr>
+        </thead>
+        <tbody id="sectionsBody"></tbody>
+      </table>
+    </section>
+
+    <section id="combosPanel" class="panel" hidden>
+      <h3>Suspicious API combinations</h3>
+      <p class="muted">Several related APIs together are stronger evidence than any single one, but they still do not prove malicious intent.</p>
+      <ul id="combosList" class="yara-list"></ul>
+    </section>
+
+    <section id="importsPanel" class="panel" hidden>
+      <h3>Imported DLLs and APIs</h3>
+      <p id="importsSummary" class="muted"></p>
+
+      <h4 class="sub-h">Capability hints</h4>
+      <p class="muted">A single API says very little. Normal programs import many of these.</p>
+      <table class="table">
+        <thead>
+          <tr><th>API</th><th>DLL</th><th>Category</th><th>What it may indicate</th></tr>
+        </thead>
+        <tbody id="capBody"></tbody>
+      </table>
+
+      <h4 class="sub-h">All imports</h4>
+      <input id="importSearch" class="search" type="search" placeholder="Search a DLL or API name…">
+      <div id="importList"></div>
+    </section>
+
+    <section id="stringsPanel" class="panel" hidden>
+      <h3>Strings</h3>
+      <p id="stringsSummary" class="muted"></p>
+      <p class="muted">Flags are leads, not verdicts. Normal programs contain paths, URLs and words like "password" in their menus. The list shows up to 100 strings per flag type, and the counts are exact.</p>
+      <div id="stringCounts" class="chips"></div>
+      <div class="filters">
+        <input id="stringSearch" class="search" type="search" placeholder="Search strings…">
+        <select id="stringCategory" class="select"></select>
+      </div>
+      <p id="stringsShown" class="muted"></p>
+      <ul id="stringList" class="string-list"></ul>
+    </section>
+
+    <section id="yaraPanel" class="panel" hidden>
+      <h3>YARA matches</h3>
+      <p id="yaraSummary" class="muted"></p>
+      <p class="muted">YARA rules look for text or byte patterns. A match is evidence to review, not a verdict. These are simple demonstration rules written for this project, not a complete detection set.</p>
+      <ul id="yaraList" class="yara-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/risk.js"></script>
+  <script src="js/intent.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/dna.js"></script>
+  <script src="js/analysis.js"></script>
+</body>
+</html>

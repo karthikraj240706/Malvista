@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Analysis History</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/history.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="history"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Analysis History</h2>
+      <p class="muted">Every analysis is saved locally with an Investigation ID. Only the analysis results are stored, never the uploaded files.</p>
+    </header>
+
+    <section class="panel">
+      <p id="historyCount" class="muted"></p>
+      <div class="filters">
+        <input id="historySearch" class="search" type="search" placeholder="Search by investigation ID, file name, hash or DNA ID…">
+      </div>
+      <p id="message" class="message"></p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Investigation</th>
+            <th>Analyzed at</th>
+            <th>File</th>
+            <th>Risk</th>
+            <th>Digital DNA</th>
+            <th>SHA-256</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <p id="historyEmpty" class="muted"></p>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

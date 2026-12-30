@@ -1,0 +1,13 @@
+/* Analyze File */
+.finding { border: 1px solid #1f2a3d; border-left: 3px solid #1f2a3d; border-radius: 10px; background: #0f1726; padding: 12px 16px; margin-top: 12px; }
+.finding.result { border-left-color: #facc15; }
+.finding.concern { border-left-color: #f97316; }
+.finding.clear { border-left-color: #34d399; }
+.finding.info { border-left-color: #22d3ee; }
+.finding-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.finding-group { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.finding-evidence { margin: 8px 0 0 0; padding-left: 18px; font-family: Consolas, monospace; font-size: 0.8rem; color: var(--muted); word-break: break-word; line-height: 1.6; }
+.finding-why { margin: 8px 0 0 0; font-size: 0.85rem; line-height: 1.5; }
+.findings-summary { font-size: 0.9rem; font-weight: 600; margin: 8px 0 0 0; }
+.limits { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; padding-left: 18px; }
+.inline-link { color: var(--cyan); }

@@ -1,0 +1,3 @@
+This is a harmless MALVISTA demo file.
+It only contains text that looks like a command, and nothing here is ever run:
+powershell -nop -w hidden -enc AAAA

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Overview</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/overview.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="overview"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Overview</h2>
+      <p class="muted">Live statistics computed from the investigations saved in this installation.</p>
+      <div class="page-actions">
+        <button id="refreshBtn" class="btn refresh-btn" type="button">Refresh</button>
+        <span id="updated" class="muted"></span>
+      </div>
+      <p id="message" class="message"></p>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <span class="card-label">Total analyzed</span>
+        <span id="cTotal" class="card-value">-</span>
+        <span id="cTotalNote" class="card-note"></span>
+      </article>
+      <article class="card card-exe">
+        <span class="card-label">Windows executables</span>
+        <span id="cExe" class="card-value">-</span>
+        <span class="card-note">Full static analysis</span>
+      </article>
+      <article class="card card-triage">
+        <span class="card-label">Other files</span>
+        <span id="cTriage" class="card-value">-</span>
+        <span class="card-note">Basic triage</span>
+      </article>
+      <article class="card card-review">
+        <span class="card-label">Needs review</span>
+        <span id="cReview" class="card-value">-</span>
+        <span class="card-note">Risk score 40 or higher</span>
+      </article>
+      <article class="card card-avg">
+        <span class="card-label">Average risk score</span>
+        <span id="cAverage" class="card-value">-</span>
+        <span class="card-note">Out of 100</span>
+      </article>
+    </section>
+    <p class="overview-note">MALVISTA reports a heuristic risk band for every analysis. It does not label files as malicious or benign, so there are no such counts here.</p>
+
+    <section id="emptyPanel" class="panel empty-state" hidden>
+      <h3>Nothing has been analyzed yet</h3>
+      <p class="muted">Analyze a file and its results will appear here.</p>
+      <a class="btn" href="triage.html">Analyze a file</a>
+    </section>
+
+    <div id="chartsRow" class="two-col" hidden>
+      <section class="panel">
+        <h3>Risk distribution</h3>
+        <p class="muted">Every saved analysis, grouped by risk band.</p>
+        <p id="chartNote" class="muted" hidden>Charts need an internet connection to load Chart.js. The numbers and tables on this page still work.</p>
+        <div class="chart-box"><canvas id="riskChart"></canvas></div>
+      </section>
+      <section class="panel">
+        <h3>Analyses per day</h3>
+        <p class="muted">The last 14 days (UTC).</p>
+        <div class="chart-box"><canvas id="activityChart"></canvas></div>
+      </section>
+    </div>
+
+    <section id="indicatorsPanel" class="panel" hidden>
+      <h3>Common indicators</h3>
+      <p id="indicatorNote" class="muted"></p>
+      <div id="indicatorBox" class="chart-box"><canvas id="indicatorChart"></canvas></div>
+      <p id="indicatorEmpty" class="muted" hidden>No indicators have contributed to any score yet.</p>
+    </section>
+
+    <div id="typesRow" class="two-col" hidden>
+      <section class="panel">
+        <h3>File types analyzed</h3>
+        <table class="table">
+          <thead><tr><th>Type</th><th>Files</th><th>Share</th></tr></thead>
+          <tbody id="typesBody"></tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <h3>Recent YARA detections</h3>
+        <p class="muted">A rule match is evidence to review, not a verdict.</p>
+        <p id="yaraEmpty" class="muted" hidden>No YARA rule has matched a saved analysis yet.</p>
+        <ul id="yaraList" class="yara-list"></ul>
+      </section>
+    </div>
+
+    <section id="recentPanel" class="panel" hidden>
+      <h3>Recent investigations</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Investigation</th><th>Analyzed at</th><th>File</th><th>Risk</th><th></th></tr>
+        </thead>
+        <tbody id="recentBody"></tbody>
+      </table>
+      <p><a class="inline-link" href="history.html">See the full history</a></p>
+    </section>
+
+    <section class="panel">
+      <h3>System status</h3>
+      <dl id="systemList" class="result-list"></dl>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>

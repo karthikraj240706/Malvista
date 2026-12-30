@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Settings</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="settings"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Settings</h2>
+      <p class="muted">Application details and the status of the optional machine learning classifier.</p>
+    </header>
+
+    <section class="panel">
+      <h3>Machine learning classifier</h3>
+      <div class="status-row">
+        <span id="mlBadge" class="badge b-none">Checking…</span>
+      </div>
+      <p id="mlMessage" class="status-msg muted"></p>
+
+      <div id="mlDetails" hidden>
+        <h4 class="sub-h">Where this model came from</h4>
+        <dl id="mlProvenance" class="result-list"></dl>
+
+        <h4 class="sub-h">Evaluation results</h4>
+        <p class="muted">Every number below was computed by the training script. The model was chosen using the validation split only, and the test set is data the model never trained on.</p>
+        <table class="table">
+          <thead>
+            <tr><th>Model</th><th>Data</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr>
+          </thead>
+          <tbody id="mlMetrics"></tbody>
+        </table>
+
+        <h4 class="sub-h">Confusion matrix (held-out test set, chosen model)</h4>
+        <table id="mlMatrix" class="cm"></table>
+
+        <h4 class="sub-h">Most important features (Random Forest)</h4>
+        <ul id="mlFeatures" class="string-list"></ul>
+
+        <ul id="mlNotes" class="notes"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Training a model</h3>
+      <p class="muted">No dataset is bundled with MALVISTA. When you have a real, properly licensed dataset saved as a NumPy .npz file with X_train, y_train, X_test and y_test (labels: 1 = malicious, 0 = benign), run this from the project folder:</p>
+      <div class="code-box">python -m backend.ml.train --data datasets\your_data.npz --dataset-name "NAME" --dataset-license "LICENSE" --feature-source "EXTRACTOR NAME"</div>
+      <p class="muted">The test set must be separate from the training set. Rows that appear in both are removed from training automatically.</p>
+    </section>
+
+    <section class="panel">
+      <h3>Application</h3>
+      <dl id="appInfo" class="result-list"></dl>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

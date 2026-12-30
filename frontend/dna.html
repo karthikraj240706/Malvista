@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Digital DNA</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dna.css">
+  <link rel="stylesheet" href="css/history.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="dna"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Digital DNA</h2>
+      <p class="muted">A reproducible fingerprint for every analyzed Windows executable. Pick a saved investigation to see its fingerprint. To measure how similar two files are, use Compare Samples.</p>
+    </header>
+
+    <section class="panel">
+      <p id="pickerNote" class="muted"></p>
+      <table class="table">
+        <thead>
+          <tr><th>Investigation</th><th>File</th><th>Digital DNA ID</th><th></th></tr>
+        </thead>
+        <tbody id="pickerBody"></tbody>
+      </table>
+    </section>
+
+    <section id="dnaPanel" class="panel" hidden>
+      <h3>Digital DNA</h3>
+      <p id="dnaFor" class="muted mono"></p>
+      <p class="muted">A reproducible fingerprint built from imported APIs, DLL dependencies, section characteristics, entropy distribution, flagged strings, metadata and PE structure.</p>
+      <div id="dnaId" class="dna-id"></div>
+      <div id="dnaHash" class="dna-hash"></div>
+      <div id="dnaGrid"></div>
+      <div class="dna-legend">
+        <span>Fewer features</span>
+        <span class="dna-cell" data-level="0"></span>
+        <span class="dna-cell" data-level="1"></span>
+        <span class="dna-cell" data-level="2"></span>
+        <span class="dna-cell" data-level="3"></span>
+        <span class="dna-cell" data-level="4"></span>
+        <span>More features</span>
+      </div>
+      <p id="dnaNote" class="muted"></p>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/dna.js"></script>
+  <script src="js/dnapage.js"></script>
+</body>
+</html>

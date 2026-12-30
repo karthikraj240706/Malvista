@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Malware Investigator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/investigator.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="intelligence"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>AI Malware Investigator</h2>
+      <p class="muted">Ask questions about a saved investigation and get answers built only from its real analysis results.</p>
+    </header>
+
+    <section id="pickerPanel" class="panel" hidden>
+      <h3>Choose an investigation</h3>
+      <p id="pickerNote" class="muted"></p>
+      <ul id="pickerList" class="picker-list"></ul>
+    </section>
+
+    <section id="chatPanel" class="panel" hidden>
+      <div class="inv-head">
+        <div>
+          <h3 id="invFile"></h3>
+          <p id="invMeta" class="muted mono"></p>
+        </div>
+        <span id="invRisk" class="badge b-low"></span>
+      </div>
+
+      <div class="local-banner">
+        Answers come from MALVISTA's local explanation engine and use only this saved analysis. No external AI service is used, so it cannot invent indicators or claim behavior that was not found. It will not call a file malicious or safe.
+      </div>
+
+      <h4 class="sub-h">Try a question</h4>
+      <div id="suggestions" class="suggestions"></div>
+
+      <form id="askForm" class="ask-form">
+        <input id="askInput" class="search" type="text" maxlength="300" autocomplete="off" placeholder="Ask a question about this analysis…">
+        <button class="btn ask-btn" type="submit">Ask</button>
+      </form>
+      <p id="message" class="message"></p>
+
+      <div id="conversation" class="conversation"></div>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/investigator.js"></script>
+</body>
+</html>

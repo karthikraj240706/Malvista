@@ -1,0 +1,14 @@
+/* Overview */
+.page-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+.refresh-btn { margin-top: 0; padding: 7px 18px; }
+.card-exe { border-top-color: #22d3ee; }
+.card-triage { border-top-color: #a78bfa; }
+.card-triage .card-value { color: #a78bfa; }
+.card-review { border-top-color: #f97316; }
+.card-review .card-value { color: #f97316; }
+.card-avg { border-top-color: #facc15; }
+.card-avg .card-value { color: #facc15; }
+.overview-note { color: var(--muted); font-size: 0.85rem; margin: 14px 0 0 0; }
+.empty-state { text-align: center; padding: 40px 24px; }
+.empty-state h3 { margin: 0 0 8px 0; }
+.sys-warn { color: #f97316; }

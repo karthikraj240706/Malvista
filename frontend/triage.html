@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Analyze File</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/triage.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="analyze"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Analyze File</h2>
+      <p class="muted">Upload any file: a program, PDF, web page, archive or anything else. Windows executables get the full analysis. Other files get a basic static triage. Nothing is ever opened, rendered or executed.</p>
+    </header>
+
+    <section class="panel">
+      <div id="dropZone" class="drop-zone">
+        <p class="drop-title">Drag a file here, or click to choose one</p>
+        <p id="fileLabel" class="muted">No file selected</p>
+        <input id="fileInput" type="file" hidden>
+      </div>
+      <button id="analyzeBtn" class="btn" disabled>Analyze</button>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="detectPanel" class="panel" hidden>
+      <h3>What this file is</h3>
+      <dl id="detectList" class="result-list"></dl>
+    </section>
+
+    <section id="riskPanel" class="panel" hidden>
+      <h3>Risk assessment</h3>
+      <div class="risk-head">
+        <div class="risk-score"><span id="tScore">0</span><span class="risk-of"> / 100</span></div>
+        <span id="tBand" class="badge b-low"></span>
+      </div>
+      <div class="meter"><div id="tMeter" class="meter-fill"></div></div>
+      <p id="tSummary" class="muted"></p>
+      <h4 class="sub-h">How the score was built</h4>
+      <table class="table">
+        <thead>
+          <tr><th>Indicator group</th><th>Points</th><th>Max</th><th>Evidence</th></tr>
+        </thead>
+        <tbody id="tBody"></tbody>
+      </table>
+      <p id="tDisclaimer" class="muted"></p>
+    </section>
+
+    <section id="findingsPanel" class="panel" hidden>
+      <h3>Findings</h3>
+      <p class="muted">What the static analysis and the risk assessment actually established about this file: what triggered (with points), what was checked and found clear, and notable facts. Findings are leads to investigate, not verdicts.</p>
+      <p id="findingsSummary" class="findings-summary"></p>
+      <div id="findingsList"></div>
+    </section>
+
+    <section id="factsPanel" class="panel" hidden>
+      <h3 id="factsTitle">Format details</h3>
+      <div id="factsBody"></div>
+    </section>
+
+    <section id="stringsPanel" class="panel" hidden>
+      <h3>Strings</h3>
+      <p id="stringsSummary" class="muted"></p>
+      <div id="stringCounts" class="chips"></div>
+      <ul id="stringList" class="string-list"></ul>
+    </section>
+
+    <section id="notesPanel" class="panel" hidden>
+      <h3>Notes and limitations</h3>
+      <ul id="notesList" class="limits"></ul>
+      <ul id="limitsList" class="limits"></ul>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/triage.js"></script>
+</body>
+</html>

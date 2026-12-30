@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MALVISTA — Compare Samples</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dna.css">
+  <link rel="stylesheet" href="css/compare.css">
+</head>
+<body class="app">
+
+  <aside class="sidebar" id="sidebar" data-active="compare"></aside>
+
+  <main class="content">
+
+    <header class="page-header">
+      <h2>Compare Samples</h2>
+      <p class="muted">Choose two Windows executables. Both are inspected as data and never executed, and their Digital DNA features are compared.</p>
+    </header>
+
+    <section class="panel">
+      <div class="pick-grid">
+        <div class="pick">
+          <h4>Sample A</h4>
+          <label class="pick-btn" for="fileA">Choose file</label>
+          <input id="fileA" type="file" hidden>
+          <p id="labelA" class="muted">No file selected</p>
+        </div>
+        <div class="pick">
+          <h4>Sample B</h4>
+          <label class="pick-btn" for="fileB">Choose file</label>
+          <input id="fileB" type="file" hidden>
+          <p id="labelB" class="muted">No file selected</p>
+        </div>
+      </div>
+      <button id="compareBtn" class="btn" disabled>Compare</button>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="scorePanel" class="panel" hidden>
+      <h3>Similarity result</h3>
+      <div class="score-head">
+        <span id="scoreValue" class="score-big"></span>
+        <span id="scoreLabel" class="badge b-guard"></span>
+      </div>
+      <div class="meter"><div id="simMeterFill" class="meter-fill"></div></div>
+      <p id="scoreSummary" class="muted"></p>
+      <p id="scoreSame" class="note-same"></p>
+      <p id="scoreMethod" class="muted"></p>
+      <p id="scoreCaveat" class="caveat"></p>
+    </section>
+
+    <section id="filesPanel" class="panel" hidden>
+      <h3>Samples compared</h3>
+      <div id="fileCards" class="cards-2"></div>
+    </section>
+
+    <section id="familiesPanel" class="panel" hidden>
+      <h3>What contributed to the score</h3>
+      <p class="muted">Each row is one family of Digital DNA features. Contribution = the family's share of the weights multiplied by its similarity.</p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Feature family</th>
+            <th>Method</th>
+            <th>Similarity</th>
+            <th>Weight</th>
+            <th>Contribution</th>
+            <th>Shared / only A / only B</th>
+          </tr>
+        </thead>
+        <tbody id="famBody"></tbody>
+      </table>
+      <h4 class="sub-h">Details</h4>
+      <div id="famDetails"></div>
+    </section>
+
+    <section id="gridPanel" class="panel" hidden>
+      <h3>Digital DNA side by side</h3>
+      <div class="cards-2">
+        <div>
+          <h4 id="gridTitleA" class="sub-h"></h4>
+          <div id="gridA"></div>
+        </div>
+        <div>
+          <h4 id="gridTitleB" class="sub-h"></h4>
+          <div id="gridB"></div>
+        </div>
+      </div>
+      <div class="dna-legend">
+        <span>Fewer features</span>
+        <span class="dna-cell" data-level="0"></span>
+        <span class="dna-cell" data-level="1"></span>
+        <span class="dna-cell" data-level="2"></span>
+        <span class="dna-cell" data-level="3"></span>
+        <span class="dna-cell" data-level="4"></span>
+        <span>More features</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script src="js/compare.js"></script>
+</body>
+</html>

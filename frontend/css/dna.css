@@ -1,0 +1,13 @@
+/* Digital DNA */
+.dna-id { font-family: Consolas, monospace; font-size: 1.5rem; color: var(--cyan); letter-spacing: 0.05em; margin-top: 12px; }
+.dna-hash { font-family: Consolas, monospace; font-size: 0.72rem; color: var(--muted); word-break: break-all; margin-top: 4px; }
+.dna-row { margin-top: 14px; }
+.dna-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+.dna-cells { display: grid; gap: 3px; }
+.dna-cell { display: block; height: 22px; border-radius: 4px; background: #1a2436; }
+.dna-cell[data-level="1"] { background: #164e63; }
+.dna-cell[data-level="2"] { background: #0e7490; }
+.dna-cell[data-level="3"] { background: #22d3ee; }
+.dna-cell[data-level="4"] { background: #a5f3fc; }
+.dna-legend { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 0.75rem; color: var(--muted); }
+.dna-legend .dna-cell { width: 22px; height: 14px; }
